@@ -121,3 +121,20 @@ heading, .academic-heading {
   .album-wall { padding: 0; gap: 10px; grid-template-columns: repeat(2, 1fr); }
   .album { width: 100%; height: auto; aspect-ratio: 1; }
 }
+
+.affiliations {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(10px, 3vw, 30px);
+  margin-top: 18px;
+}
+.affiliations a { min-width: 0; }
+.affiliations img {
+  display: block;
+  width: auto;
+  height: 40px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.affiliations a:first-child img { height: 33px; }

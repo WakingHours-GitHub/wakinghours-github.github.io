@@ -381,7 +381,7 @@ a:hover {
 
 .review-row abbr {
     text-decoration: none;
-    cursor: help;
+    cursor: default;
 }
 
 .works-legend sup,
