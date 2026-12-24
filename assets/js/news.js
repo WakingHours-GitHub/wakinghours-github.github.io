@@ -1,20 +1,36 @@
 (() => {
-  const viewport = document.querySelector('.news-scroll');
-  const list = document.querySelector('.news-list');
-  if (!viewport || !list) return;
+  const panel = document.getElementById('news-panel');
+  const button = document.getElementById('news-nav');
+  const list = panel?.querySelector('.news-list');
+  if (!list || !button) return;
 
-  function fitFiveEntries() {
-    const entries = list.children;
-    if (!entries.length) return;
-    const lastVisible = entries[Math.min(5, entries.length) - 1];
-    const height = lastVisible.getBoundingClientRect().bottom - list.getBoundingClientRect().top;
-    viewport.style.maxHeight = `${Math.ceil(height)}px`;
+  function atEnd() {
+    return panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 1;
   }
 
-  fitFiveEntries();
-  window.addEventListener('resize', fitFiveEntries);
+  function updateButton() {
+    button.hidden = panel.scrollHeight <= panel.clientHeight;
+    button.textContent = atEnd() ? 'Back to top ↑' : 'Scroll ↓';
+  }
+
+  function fitNews() {
+    const fifth = list.children[4];
+    panel.style.maxHeight = list.children.length > 5
+      ? `${Math.ceil(fifth.getBoundingClientRect().bottom - list.getBoundingClientRect().top)}px`
+      : 'none';
+    updateButton();
+  }
+
+  button.addEventListener('click', () => {
+    panel.scrollTo({
+      top: atEnd() ? 0 : panel.scrollTop + panel.clientHeight - 24,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    });
+  });
+
+  panel.addEventListener('scroll', updateButton);
   if ('ResizeObserver' in window) {
-    new ResizeObserver(fitFiveEntries).observe(list);
+    new ResizeObserver(fitNews).observe(list);
   }
-  if (document.fonts) document.fonts.ready.then(fitFiveEntries);
+  fitNews();
 })();

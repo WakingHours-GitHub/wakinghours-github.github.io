@@ -1,0 +1,42 @@
+/* Typography and colors from the boxed page, without its panels. */
+body {
+  --ink: #142c43;
+  --muted: #52667b;
+  --accent: #1769a6;
+  --rule: #e2e9f0;
+  --honor: #885507;
+  color: #000;
+}
+body, td, th, tr, p, a, strong, heading, name {
+  font-family: Lato, Verdana, Helvetica, sans-serif;
+  line-height: normal;
+}
+name, heading, .academic-heading {
+  font-weight: 400;
+  letter-spacing: normal;
+  color: #000;
+  line-height: normal;
+}
+name { font-size: 28px; }
+a { color: #1a0dab; }
+p a, .news-list a { text-decoration: none; }
+a:hover { color: #d61a3c; text-decoration: underline; }
+a:focus { color: #f09228; }
+.work a:hover, .work a:focus, .work summary:hover, #news-nav:hover {
+  color: #1769a6;
+}
+.news-list li > strong:first-child, .awards-list strong { color: #295d86; }
+.news-list li, .awards-list, .academic-service { line-height: 1.4; }
+.work:not([hidden]) { line-height: 1.45; }
+.news-scroll { scrollbar-color: #91abc2 transparent; }
+#news-nav, .works-more:not([hidden]) { font-size: 14px; }
+.work-label, .teaching-list span, .works-filters:not([hidden]) { font-size: 12px; }
+.work-label, .teaching-list span, .works-filters button,
+.works-filters button[aria-pressed="true"], .works-more:not([hidden]) { color: #245b88; }
+.work-authors, .awards-list, .academic-service, .work details p { color: #364657; }
+.work-honor [aria-hidden] { color: #c48713; }
+.interests heading { font-size: 24px; font-weight: bold; }
+.interests p:nth-child(1) strong { color: #2c3e50; }
+.interests p:nth-child(2) strong { color: #27ae60; }
+.interests p:nth-child(3) strong { color: #2980b9; }
+.interests p:nth-child(4) strong { color: #8e44ad; }
