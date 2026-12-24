@@ -126,15 +126,15 @@ heading, .academic-heading {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(10px, 3vw, 30px);
-  margin-top: 18px;
+  gap: clamp(10px, 5vw, 44px);
+  margin: 0 16px 10px;
 }
 .affiliations a { min-width: 0; }
 .affiliations img {
   display: block;
   width: auto;
-  height: 40px;
+  height: clamp(38px, 9vw, 60px);
   max-width: 100%;
   object-fit: contain;
 }
-.affiliations a:first-child img { height: 33px; }
+.affiliations a:first-child img { height: clamp(31px, 7.5vw, 50px); }
