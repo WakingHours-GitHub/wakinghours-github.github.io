@@ -28,7 +28,14 @@ a:hover, a:focus, .work a:hover, .work a:focus, .work summary:hover,
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-p a, .news-list a { text-decoration: underline; text-underline-offset: 2px; }
+p a, .news-list a {
+  text-decoration: underline 1px rgba(18, 99, 149, 0.22);
+  text-underline-offset: 2px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+p a:hover, p a:focus, .news-list a:hover, .news-list a:focus {
+  text-decoration-color: currentColor;
+}
 .news-scroll { scrollbar-color: #879fb0 transparent; }
 p:empty { display: none; }
 name { color: var(--ink); font-size: 30px; font-weight: 700; letter-spacing: -.8px; }
